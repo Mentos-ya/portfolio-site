@@ -1,3 +1,7 @@
+import type { Metadata } from 'next'
+// Настоящий адрес страницы — для Google и Яндекса (копия на Vercel указывает сюда же)
+export const metadata: Metadata = { alternates: { canonical: '/contact/' } }
+
 export default function Contact() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-20">

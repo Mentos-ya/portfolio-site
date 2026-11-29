@@ -1,3 +1,7 @@
+import type { Metadata } from 'next'
+// Настоящий адрес страницы — для Google и Яндекса (копия на Vercel указывает сюда же)
+export const metadata: Metadata = { alternates: { canonical: '/skills/' } }
+
 export default function Skills() {
   const skillCategories = [
     {

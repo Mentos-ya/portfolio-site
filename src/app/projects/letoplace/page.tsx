@@ -1,7 +1,11 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import projectsData from '@/data/projects.json'
 import ImageCarousel from '@/components/ImageCarousel'
+
+// Настоящий адрес страницы — для Google и Яндекса (копия на Vercel указывает сюда же)
+export const metadata: Metadata = { alternates: { canonical: '/projects/letoplace/' } }
 
 export default function LetoPlacePage() {
   const project = projectsData.projects[0]

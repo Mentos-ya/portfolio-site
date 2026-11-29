@@ -1,5 +1,9 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+
+// Настоящий адрес страницы — для Google и Яндекса (копия на Vercel указывает сюда же)
+export const metadata: Metadata = { alternates: { canonical: '/projects/ponyatno/' } }
 
 export default function PonyatnoPage() {
   return (

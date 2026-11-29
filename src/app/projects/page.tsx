@@ -1,4 +1,8 @@
+import type { Metadata } from 'next'
 import projectsData from '@/data/projects.json'
+
+// Настоящий адрес страницы — для Google и Яндекса (копия на Vercel указывает сюда же)
+export const metadata: Metadata = { alternates: { canonical: '/projects/' } }
 
 export default function Projects() {
   return (

@@ -7,6 +7,7 @@ import YandexMetrika from '@/components/YandexMetrika'
 import DitherBackground from '@/components/DitherBackground'
 import AnchorHighlight from '@/components/AnchorHighlight'
 import ScrollToTop from '@/components/ScrollToTop'
+import { SITE_URL } from '@/data/site'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -22,12 +23,14 @@ const mono = JetBrains_Mono({
   display: 'swap',
 })
 
-const title = 'Илья Якупов — Product Manager'
+// Имя в заголовке — и по-русски, и латиницей, как в LinkedIn: поисковик найдёт сайт по обоим
+const title = 'Илья Якупов (Ilia Iakupov) — Product Manager'
 const description =
-  'Продакт с 8 годами опыта в HotelTech и TravelTech, основатель LetoPlace. Сам собираю продукты с помощью ИИ.'
+  'Илья Якупов — продакт с 8 годами опыта в HotelTech и TravelTech, основатель LetoPlace. Сам собираю продукты с помощью ИИ.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://iakupov-portfolio.vercel.app'),
+  // Главный адрес — Яндекс: ссылки в карточках и «настоящий адрес» для поисковиков ведут туда
+  metadataBase: new URL(SITE_URL),
   title,
   description,
   // Карточка-превью, когда ссылку отправляют в Telegram, WhatsApp, LinkedIn

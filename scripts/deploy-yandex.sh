@@ -17,7 +17,7 @@ find . -type f ! -name ".*" | while read -r f; do
   case "${f##*.}" in
     html) ct="text/html; charset=utf-8";; js) ct=application/javascript;; css) ct=text/css;; json) ct=application/json;;
     svg) ct=image/svg+xml;; webp) ct=image/webp;; woff2) ct=font/woff2;; png) ct=image/png;; jpg|jpeg) ct=image/jpeg;;
-    gif) ct=image/gif;; mp4) ct=video/mp4;; mov) ct=video/quicktime;; txt) ct="text/plain; charset=utf-8";; *) ct=application/octet-stream;;
+    gif) ct=image/gif;; mp4) ct=video/mp4;; mov) ct=video/quicktime;; txt) ct="text/plain; charset=utf-8";; xml) ct="application/xml; charset=utf-8";; *) ct=application/octet-stream;;
   esac
   $YC storage s3 cp "$f" "s3://$BUCKET/${f#./}" --only-show-errors --content-type "$ct" || echo "Не залился: $f"
 done

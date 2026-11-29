@@ -1,4 +1,6 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
+import { SITE_URL, SAME_AS } from '@/data/site'
 import homeData from '@/data/home.json'
 import projectsData from '@/data/projects.json'
 import ProjectCard from '@/components/ProjectCard'
@@ -65,9 +67,43 @@ const contacts = [
   { label: 'Email', href: 'mailto:iak.ilia.main@gmail.com', text: 'iak.ilia.main@gmail.com', hint: 'Написать письмо', external: false },
 ]
 
+// Настоящий адрес главной — для Google и Яндекса (копия на Vercel указывает сюда же)
+export const metadata: Metadata = { alternates: { canonical: '/' } }
+
+// Карточка «кто это» для поисковиков: имя в двух написаниях и профили того же человека.
+// По ней Google и Яндекс связывают сайт с LinkedIn и показывают их вместе по запросу имени
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
+      name: homeData.hero.name,
+      alternateName: ['Ilia Iakupov', 'Ilya Yakupov'],
+      jobTitle: 'Product Manager',
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/images/profile.jpg`,
+      sameAs: SAME_AS,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: homeData.hero.name,
+      alternateName: 'Ilia Iakupov',
+      url: `${SITE_URL}/`,
+      inLanguage: 'ru',
+      about: { '@id': `${SITE_URL}/#person` },
+    },
+  ],
+}
+
 export default function Home() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       {/* Первый экран — один лист: текст, фото и «Мой путь» */}
       <section id="home" className="sheet">
         <div className="grid md:grid-cols-[1.4fr_1fr] gap-7 md:gap-12 items-center">
