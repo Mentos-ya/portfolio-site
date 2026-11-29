@@ -33,6 +33,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
+  // Подтверждение прав на сайт в Яндекс Вебмастере (запасной способ к файлу public/yandex_*.html)
+  verification: { yandex: '2b82f4b5983165ce' },
   // Карточка-превью, когда ссылку отправляют в Telegram, WhatsApp, LinkedIn
   openGraph: {
     title,
