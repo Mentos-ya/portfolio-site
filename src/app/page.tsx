@@ -46,7 +46,7 @@ const path: { years: string; title: string; note?: string; text: string; href: s
 
 // Навыки: 12 главных, сначала работа с ИИ (градиентом)
 const skills = [
-  { name: 'Vibe Coding', ai: true },
+  { name: 'AI Prototyping', ai: true },
   { name: 'Claude Code', ai: true },
   { name: 'Cursor', ai: true },
   { name: 'AI Agents', ai: true },
