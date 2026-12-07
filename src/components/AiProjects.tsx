@@ -21,13 +21,14 @@ function ProjectText({ project }: { project: AiProject }) {
     <>
       <h3 className="text-2xl font-bold tracking-[-0.01em] text-ink">{project.title}</h3>
       {/* Ссылка на сам продукт — сразу под названием (Илья 06.11.2026); метка utm — чтобы в Метрике продукта
-          было видно, что пришли с портфолио */}
+          было видно, что пришли с портфолио. У обеих ссылок зона нажатия 44 px в высоту, по мерке пальца: поля
+          по 11 px сверху и снизу, а отрицательные отступы их гасят — текст стоит там же, где стоял при mt-1 и mt-3 */}
       {project.link && (
         <a
           href={project.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 self-start text-[15px] text-ink underline decoration-ink/30 underline-offset-4 hover:text-electric hover:decoration-electric transition-colors"
+          className="-mt-[7px] -mb-[11px] py-[11px] self-start text-[15px] text-ink underline decoration-ink/30 underline-offset-4 hover:text-electric hover:decoration-electric transition-colors"
         >
           Открыть {new URL(project.link).host} →
         </a>
@@ -61,7 +62,7 @@ function ProjectText({ project }: { project: AiProject }) {
       {project.case && (
         <a
           href={project.case}
-          className="mt-3 self-start text-[15px] text-ink underline decoration-ink/30 underline-offset-4 hover:text-electric hover:decoration-electric transition-colors"
+          className="mt-px -mb-[11px] py-[11px] self-start text-[15px] text-ink underline decoration-ink/30 underline-offset-4 hover:text-electric hover:decoration-electric transition-colors"
         >
           Подробный кейс →
         </a>

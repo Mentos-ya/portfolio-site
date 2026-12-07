@@ -214,8 +214,12 @@ export default function ToolCarousel({
             aria-label={`${name}: ${title}`}
             aria-current={i === current ? 'true' : undefined}
             onClick={() => go(i)}
-            // Полоска тонкая, а зона нажатия — выше на 12 px сверху и снизу, чтобы попадать пальцем
-            className={`relative h-1.5 transition-all duration-300 before:absolute before:inset-x-0 before:-inset-y-3 before:content-[''] ${i === current ? 'w-[38px] bg-electric' : 'w-[22px] bg-ink/20 hover:bg-ink/40'}`}
+            // Полоска 6 px, а сама кнопка — 44 px в высоту, по мерке пальца (last-mile, 07.12.2026): прозрачные
+            // поля 16 px сверху (весь зазор до ленты) и 22 px снизу, цвет только у середины (bg-clip-content).
+            // Отрицательные отступы гасят поля в вёрстке — полоски стоят там же, где были. По бокам поля по 3 px —
+            // половина зазора, так зоны соседних точек смыкаются, но не налезают друг на друга.
+            // Плавно меняются только ширина и цвет — не всё подряд
+            className={`relative box-content h-1.5 pt-4 pb-[22px] px-[3px] -mt-4 -mb-[22px] -mx-[3px] bg-clip-content transition-[width,background-color] duration-300 ${i === current ? 'w-[38px] bg-electric' : 'w-[22px] bg-ink/20 hover:bg-ink/40'}`}
           />
         ))}
       </div>

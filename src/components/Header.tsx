@@ -35,7 +35,8 @@ export default function Header() {
     // Почти непрозрачная шапка: растр под ней не должен мутить фон
     <header ref={headerRef} className="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-ink/10">
       <nav className="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
-        <a href="/" className="text-lg md:text-xl font-bold text-ink hover:text-electric transition">
+        {/* Зона нажатия 44 px в высоту, по мерке пальца; -my-2 — чтобы шапка не стала выше */}
+        <a href="/" className="inline-flex items-center min-h-11 -my-2 text-lg md:text-xl font-bold text-ink hover:text-electric transition">
           Портфолио
         </a>
 

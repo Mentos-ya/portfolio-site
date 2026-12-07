@@ -58,7 +58,7 @@ export default function ProjectCard({
       {/* Logo — на белой подложке, чтобы тёмные логотипы читались на тёмном фоне */}
       {logo && (
         <div className="mb-4">
-          <img src={logo} alt={title || 'Company logo'} className="h-10 w-auto object-contain rounded-none bg-white" />
+          <img src={logo} alt={title || 'Company logo'} width={40} height={40} className="h-10 w-10 object-contain rounded-none bg-white" />
         </div>
       )}
 
